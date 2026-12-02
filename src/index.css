@@ -1,0 +1,173 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif;
+    background-color: #f1f5f9;
+    color: #1e293b;
+    overflow: hidden;
+    user-select: none;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body.dark,
+  html.dark body {
+    background-color: #0b0f17;
+    color: #f8fafc;
+  }
+
+  body.theme-black,
+  html.theme-black body {
+    background-color: #000000;
+    color: #f3f4f6;
+  }
+}
+
+/* Black theme overrides: replaces bluish dark background tones with deep neutral dark gray & OLED black */
+html.theme-black {
+  --bg-black-base: #000000;
+  --bg-black-panel: #0a0a0a;
+  --bg-black-card: #141414;
+  --bg-black-muted: #212121;
+  --border-black: #262626;
+}
+
+html.theme-black .dark\:bg-\[\#0f131a\],
+html.theme-black .dark\:bg-\[\#0b0e14\],
+html.theme-black .dark\:bg-\[\#0b0f17\],
+html.theme-black .dark\:bg-\[\#11151e\] {
+  background-color: #000000 !important;
+}
+
+html.theme-black .dark\:bg-\[\#131720\],
+html.theme-black .dark\:bg-\[\#131722\],
+html.theme-black .dark\:bg-\[\#141923\],
+html.theme-black .dark\:bg-\[\#161b26\] {
+  background-color: #0a0a0a !important;
+}
+
+html.theme-black .dark\:bg-\[\#1a202c\],
+html.theme-black .dark\:bg-\[\#181d27\],
+html.theme-black .dark\:bg-\[\#1e2433\],
+html.theme-black .dark\:bg-slate-900,
+html.theme-black .dark\:bg-slate-900\/90,
+html.theme-black .dark\:bg-slate-900\/80,
+html.theme-black .dark\:bg-slate-900\/50 {
+  background-color: #141414 !important;
+}
+
+html.theme-black .dark\:bg-slate-800,
+html.theme-black .dark\:bg-slate-800\/90,
+html.theme-black .dark\:bg-slate-800\/80,
+html.theme-black .dark\:bg-slate-800\/70,
+html.theme-black .dark\:bg-slate-800\/60,
+html.theme-black .dark\:bg-slate-800\/50 {
+  background-color: #1f1f1f !important;
+}
+
+html.theme-black .dark\:border-slate-800,
+html.theme-black .dark\:border-slate-800\/80,
+html.theme-black .dark\:border-slate-800\/60,
+html.theme-black .dark\:border-slate-700 {
+  border-color: #2b2b2b !important;
+}
+
+html.theme-black .dark\:text-slate-400,
+html.theme-black .dark\:text-slate-500 {
+  color: #9ca3af !important;
+}
+
+html.theme-black .dark\:text-slate-300,
+html.theme-black .dark\:text-slate-200 {
+  color: #e5e7eb !important;
+}
+
+html.theme-black .dark\:text-slate-100 {
+  color: #ffffff !important;
+}
+
+html.theme-black ::-webkit-scrollbar-thumb {
+  background: #333333;
+}
+
+html.theme-black ::-webkit-scrollbar-thumb:hover {
+  background: #4a4a4a;
+}
+
+/* Custom desktop scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+.dark ::-webkit-scrollbar-thumb {
+  background: #334155;
+}
+
+.dark ::-webkit-scrollbar-thumb:hover {
+  background: #475569;
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.animate-fadeIn {
+  animation: fadeIn 0.15s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Native Print Styles for Windows PDF printer */
+@media print {
+  /* Hide the rest of the application */
+  body * {
+    visibility: hidden;
+  }
+
+  #printable-instruction-preview,
+  #printable-instruction-preview * {
+    visibility: visible;
+  }
+
+  #printable-instruction-preview {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    padding: 20px !important;
+    border: none !important;
+    box-shadow: none !important;
+    background: white !important;
+    color: black !important;
+  }
+}

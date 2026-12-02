@@ -1,0 +1,94 @@
+{
+  "name": "work-instructions",
+  "productName": "Work Instructions",
+  "description": "Настільний додаток для створення, редагування та перегляду поетапних робочих інструкцій з фото та вкладеннями.",
+  "author": "Work Instructions",
+  "private": true,
+  "version": "1.0.19",
+  "type": "module",
+  "main": "dist-electron/main.cjs",
+  "scripts": {
+    "dev": "node scripts/dev.mjs",
+    "build:renderer": "vite build",
+    "build:electron": "node scripts/build-electron.mjs",
+    "build": "npm run build:renderer && npm run build:electron",
+    "icon": "node scripts/make-icon.mjs",
+    "dist": "npm run build && electron-builder --win --publish never && node scripts/publish-release.mjs --prune-only",
+    "release": "npm run build && node scripts/publish-release.mjs",
+    "start": "npm run build && electron .",
+    "lint": "tsc --noEmit",
+    "test:storage": "node scripts/build-electron.mjs && node scripts/test-storage.mjs"
+  },
+  "dependencies": {
+    "electron-updater": "^6.8.11"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.3.3",
+    "@types/node": "^22.14.0",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.1.1",
+    "electron": "^45.3.0",
+    "electron-builder": "^26.18.0",
+    "esbuild": "^0.28.0",
+    "lucide-react": "^0.546.0",
+    "motion": "^12.23.24",
+    "react": "^19.0.1",
+    "react-dom": "^19.0.1",
+    "tailwindcss": "^4.3.3",
+    "typescript": "^7.0.2",
+    "vite": "^8.3.0"
+  },
+  "build": {
+    "appId": "com.workinstructions.desktop",
+    "productName": "Work Instructions",
+    "executableName": "WorkInstructions",
+    "artifactName": "WorkInstructions-Setup-${version}.${ext}",
+    "directories": {
+      "output": "release",
+      "buildResources": "build-resources"
+    },
+    "files": [
+      "dist/**/*",
+      "dist-electron/**/*",
+      "package.json"
+    ],
+    "extraResources": [],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "build-resources/icon.ico"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Work Instructions",
+      "uninstallDisplayName": "Work Instructions",
+      "installerLanguages": [
+        "uk_UA"
+      ],
+      "language": "1058"
+    },
+    "publish": [
+      {
+        "provider": "github",
+        "owner": "amyvibesato-prog",
+        "repo": "Work-Instructions",
+        "releaseType": "release"
+      }
+    ]
+  },
+  "allowScripts": {
+    "esbuild@0.28.2": true,
+    "electron-winstaller@5.4.0": true
+  }
+}

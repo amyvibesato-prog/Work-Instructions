@@ -1,0 +1,6 @@
+{
+  "name": "Робочі інструкції",
+  "description": "Зручний настільний додаток для створення, редагування, збереження та перегляду поетапних робочих інструкцій з фото та прикріпленими файлами.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
